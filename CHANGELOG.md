@@ -1,3 +1,15 @@
+# [2.16.0](https://github.com/pawcoding/astro-blog/compare/v2.15.1...v2.16.0) (2026-12-13)
+
+
+### Features
+
+* migrate from `<ClientRouter />` to native cross-document view-transitions ([9d490e9](https://github.com/pawcoding/astro-blog/commit/9d490e9beddce8572d9cfb4d2caa4978675c1544))
+
+
+### Performance Improvements
+
+* **load:** re-enable prefetch via Speculation Rules ([edfd0e7](https://github.com/pawcoding/astro-blog/commit/edfd0e77c5896f7624e4feeda1ae67882a46fb08))
+
 ## [2.15.1](https://github.com/pawcoding/astro-blog/compare/v2.15.0...v2.15.1) (2026-11-28)
 
 # [2.15.0](https://github.com/pawcoding/astro-blog/compare/v2.14.22...v2.15.0) (2026-11-27)

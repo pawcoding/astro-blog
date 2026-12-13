@@ -1,6 +1,6 @@
 {
   "name": "astro-blog",
-  "version": "2.15.1",
+  "version": "2.16.0",
   "type": "module",
   "scripts": {
     "astro": "astro",
