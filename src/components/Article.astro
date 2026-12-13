@@ -18,10 +18,9 @@ const url = `/posts/${id}`;
 ---
 
 <article
-  transition:name={id}
   id={id}
+  style={{ viewTransitionName: id, backgroundColor: `${color}08` }}
   class="@container relative block overflow-hidden rounded-lg border border-neutral-300 p-0 shadow-xs transition focus-within:border-neutral-800 focus-within:shadow-lg not-motion-reduce:hover:shadow-lg contrast-more:border-2 contrast-more:border-black dark:border-neutral-800 dark:bg-neutral-800 dark:shadow-none dark:focus-within:border-neutral-200 contrast-more:dark:border-white contrast-more:dark:bg-black"
-  style={`background-color: ${color}08`}
   aria-labelledby={`${id}-title`}
   aria-describedby={`${id}-description`}
   itemscope

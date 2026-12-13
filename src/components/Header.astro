@@ -9,8 +9,7 @@ import ThemeToggle from "./ThemeToggle.astro";
 <header
   aria-label="Header"
   class="sticky top-0 z-50 bg-neutral-100/60 backdrop-blur-lg contrast-more:bg-white dark:bg-neutral-900/60 contrast-more:dark:bg-black print:bg-white print:text-black reduce-transparency:bg-neutral-100 dark:reduce-transparency:bg-neutral-900"
-  transition:name="header"
-  transition:persist
+  style="view-transition-name: none"
 >
   <div class="mx-auto max-w-screen-xl border-b border-neutral-200 px-4 contrast-more:border-black sm:px-6 lg:px-8 dark:border-neutral-800 contrast-more:dark:border-white">
     <div class="flex flex-wrap items-center justify-between gap-x-4 py-4">

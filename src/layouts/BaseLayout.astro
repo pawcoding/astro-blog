@@ -1,10 +1,10 @@
 ---
 import { SEO } from "astro-seo";
 import { Font } from "astro:assets";
-import { ClientRouter } from "astro:transitions";
 import Footer from "../components/Footer.astro";
 import Header from "../components/Header.astro";
 import "../styles/global.css";
+import "../styles/view-transition.css";
 import { isBlacklisted } from "../utils/sitemap-blacklist";
 
 interface Props {
@@ -110,8 +110,6 @@ const noIndex = isBlacklisted(Astro.url.href);
     <link rel="icon" href="/brand/icon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/brand/apple-touch-icon.png" />
     <link rel="manifest" href="/brand/manifest.webmanifest" />
-
-    <ClientRouter fallback="none" />
   </head>
 
   <body class="bg-neutral-100 contrast-more:bg-white contrast-more:text-black dark:bg-neutral-900 dark:text-neutral-200 contrast-more:dark:bg-black contrast-more:dark:text-white print:bg-white print:text-black">
@@ -124,7 +122,7 @@ const noIndex = isBlacklisted(Astro.url.href);
     <div class="flex min-h-screen flex-col justify-between">
       <Header />
 
-      <main id="main-content" transition:animate="slide">
+      <main id="main-content">
         <slot />
       </main>
 

@@ -1,0 +1,34 @@
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+}
+
+main {
+  view-transition-name: main-content;
+}
+
+::view-transition-old(main-content) {
+  animation-duration: 90ms, 220ms;
+  animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+  animation-name: -ua-view-transition-fade-out, slide-out;
+}
+
+::view-transition-new(main-content) {
+  animation-duration: 210ms, 220ms;
+  animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+  animation-delay: 30ms;
+  animation-name: -ua-view-transition-fade-in, slide-in;
+}
+
+@keyframes slide-in {
+  0% {
+    transform: translate(100%);
+  }
+}
+
+@keyframes slide-out {
+  to {
+    transform: translate(-100%);
+  }
+}
