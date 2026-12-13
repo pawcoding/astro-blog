@@ -1,5 +1,5 @@
 import { HiSolidSparkles, HiSolidXMark } from "solid-icons/hi";
-import { createEffect, For, Index, Show } from "solid-js";
+import { createEffect, For, Show } from "solid-js";
 import { createSummaryChat, userMessages } from "../utils/generate-summary";
 
 /**
@@ -19,16 +19,19 @@ export default function Chat() {
   } = createSummaryChat();
 
   // Always scroll to the bottom when messages are added or updated
-  createEffect(() => {
-    messages();
-    isGenerating();
-
-    const scrollContainer = document.querySelector(".scroll-container");
-    scrollContainer?.scrollTo({
-      top: scrollContainer.scrollHeight,
-      behavior: "smooth",
-    });
-  });
+  createEffect(
+    () => {
+      messages();
+      isGenerating();
+    },
+    () => {
+      const scrollContainer = document.querySelector(".scroll-container");
+      scrollContainer?.scrollTo({
+        top: scrollContainer.scrollHeight,
+        behavior: "smooth",
+      });
+    },
+  );
 
   const showSummaryButtons = () =>
     availability() !== "downloading" || availability() !== "unavailable";
@@ -117,7 +120,8 @@ export default function Chat() {
             role="group"
             aria-label="Summary type options"
           >
-            <Index
+            <For
+              keyed={false}
               each={
                 ["tldr", "key-points", "teaser"] satisfies Array<SummarizerType>
               }
@@ -132,7 +136,7 @@ export default function Chat() {
                   {userMessages[type()]}
                 </button>
               )}
-            </Index>
+            </For>
           </menu>
         </Show>
       </dialog>
@@ -140,18 +144,15 @@ export default function Chat() {
       <button
         class="cursor-pointer rounded-full bg-blue-500 p-3 text-white"
         aria-labelledby="summarizer-toggle-label"
-        popoverTarget="summarizer-chat"
+        popovertarget="summarizer-chat"
       >
-        <HiSolidSparkles
-          size="2rem"
-          aria-hidden="true"
-          class="group-has-[:popover-open]:hidden"
-        />
-        <HiSolidXMark
-          size="2rem"
-          aria-hidden="true"
-          class="hidden group-has-[:popover-open]:block"
-        />
+        <span class="group-has-[:popover-open]:hidden">
+          <HiSolidSparkles size="2rem" aria-hidden="true" />
+        </span>
+        <span class="hidden group-has-[:popover-open]:block">
+          <HiSolidXMark size="2rem" aria-hidden="true" />
+        </span>
+
         <span class="sr-only" id="summarizer-toggle-label">
           <span class="group-has-[:popover-open]:hidden">Open summarizer</span>
           <span class="hidden group-has-[:popover-open]:block">

@@ -3,9 +3,8 @@ import {
   createMemo,
   createSignal,
   For,
-  Index,
   onCleanup,
-  onMount,
+  onSettled,
 } from "solid-js";
 
 type Entry = {
@@ -43,25 +42,30 @@ export default function RedisStreamsDemo() {
   });
 
   let processTimeout: ReturnType<typeof setTimeout> | undefined = undefined;
-  let spawnInterval: number | undefined = undefined;
+  let spawnInterval: ReturnType<typeof setInterval> | undefined = undefined;
   onCleanup(() => {
     reset();
   });
 
-  createEffect(() => {
-    if (!autoSpawn() || isPaused()) {
-      clearInterval(spawnInterval);
-      spawnInterval = undefined;
-      return;
-    }
-
-    // @ts-expect-error - I hate interval return types
-    spawnInterval = setInterval(() => {
-      if (Math.random() < 0.1) {
-        addEntryToStream();
+  createEffect(
+    () => ({
+      autoSpawn: autoSpawn(),
+      isPaused: isPaused(),
+    }),
+    ({ autoSpawn, isPaused }) => {
+      if (!autoSpawn || isPaused) {
+        clearInterval(spawnInterval);
+        spawnInterval = undefined;
+        return;
       }
-    }, 200);
-  });
+
+      spawnInterval = setInterval(() => {
+        if (Math.random() < 0.1) {
+          addEntryToStream();
+        }
+      }, 200);
+    },
+  );
 
   /**
    * Add a new entry to the stream and start processing
@@ -270,7 +274,7 @@ export default function RedisStreamsDemo() {
     tracked = true;
   }
 
-  onMount(() => {
+  onSettled(() => {
     if (!demoRef) {
       return;
     }
@@ -293,7 +297,8 @@ export default function RedisStreamsDemo() {
       }
     });
     observer.observe(demoRef);
-    onCleanup(() => observer.disconnect());
+
+    return () => observer.disconnect();
   });
 
   return (
@@ -312,22 +317,26 @@ export default function RedisStreamsDemo() {
         </div>
 
         <div class="flex h-full flex-col gap-2 overflow-y-auto rounded-2xl border-2 border-orange-700 bg-orange-200 p-2 xs:col-span-2">
-          <Index each={consumers()}>
+          <For each={consumers()} keyed={false}>
             {(consumer) => (
               <div
-                class="flex h-16 w-full shrink-0 items-center gap-2 rounded-xl border-2 border-yellow-600 bg-yellow-200 p-2"
-                classList={{ "bg-gray-200/50!": consumer().shutdown }}
+                class={[
+                  "flex h-16 w-full shrink-0 items-center gap-2 rounded-xl border-2 border-yellow-600 bg-yellow-200 p-2",
+                  { "bg-gray-200/50!": consumer().shutdown },
+                ]}
               >
                 <div class="flex grow gap-2 overflow-x-auto">
                   <For each={consumer().entries}>
                     {(entry) => (
                       <span
-                        class="block size-12 shrink-0 rounded-full border-2 border-purple-700 bg-purple-300"
-                        classList={{
-                          "border-red-700 bg-red-200": !!entry.failedAt,
-                          "border-green-700! bg-green-200!":
-                            !!entry.completedAt,
-                        }}
+                        class={[
+                          "block size-12 shrink-0 rounded-full border-2 border-purple-700 bg-purple-300",
+                          {
+                            "border-red-700 bg-red-200": !!entry.failedAt,
+                            "border-green-700! bg-green-200!":
+                              !!entry.completedAt,
+                          },
+                        ]}
                       ></span>
                     )}
                   </For>
@@ -343,7 +352,7 @@ export default function RedisStreamsDemo() {
                 </button>
               </div>
             )}
-          </Index>
+          </For>
         </div>
       </section>
 

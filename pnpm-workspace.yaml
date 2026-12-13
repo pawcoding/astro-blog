@@ -1,6 +1,5 @@
 allowBuilds:
   "@tailwindcss/oxide": true
-  esbuild: true
   sharp: true
 # Only allow packages that are at least one week
 minimumReleaseAge: 10080
@@ -9,8 +8,6 @@ minimumReleaseAgeExclude:
   - "astro-loader-pocketbase"
   - "astro-integration-pocketbase"
 trustPolicy: no-downgrade
-trustPolicyExclude:
-  - semver@6.3.1
 trustPolicyExcludePrune: true
 blockExoticSubdeps: true
 trustLockfile: true

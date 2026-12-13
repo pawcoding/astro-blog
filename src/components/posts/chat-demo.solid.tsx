@@ -10,16 +10,19 @@ export default function ChatDemo() {
     createSummaryChatDemo();
 
   // Always scroll to the bottom when messages are added or updated
-  createEffect(() => {
-    messages();
-    isGenerating();
-
-    const scrollContainer = document.querySelector(".demo-scroll-container");
-    scrollContainer?.scrollTo({
-      top: scrollContainer.scrollHeight,
-      behavior: "smooth",
-    });
-  });
+  createEffect(
+    () => {
+      messages();
+      isGenerating();
+    },
+    () => {
+      const scrollContainer = document.querySelector(".demo-scroll-container");
+      scrollContainer?.scrollTo({
+        top: scrollContainer.scrollHeight,
+        behavior: "smooth",
+      });
+    },
+  );
 
   const showSummaryButtons = () =>
     availability() !== "downloading" || availability() !== "unavailable";

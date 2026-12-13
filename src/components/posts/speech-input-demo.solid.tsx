@@ -1,6 +1,5 @@
 import { HiOutlineMicrophone, HiOutlineStop } from "solid-icons/hi";
 import { createSignal, onCleanup, Show } from "solid-js";
-import { createLinkedSignal } from "../../utils/create-linked-signal";
 
 /**
  * Represents the possible statuses of the speech input.
@@ -29,7 +28,7 @@ export default function SpeechInputDemo() {
   /**
    * The current value of the user's message input, including the live transcript if available.
    */
-  const [userMessage, setUserMessage] = createLinkedSignal(() => {
+  const [userMessage, setUserMessage] = createSignal(() => {
     const userMessage = lastUserMessage();
     const currentTranscript = transcript();
 
@@ -145,7 +144,7 @@ export default function SpeechInputDemo() {
             status() === "idle" ? startRecording() : stopRecording()
           }
           class="group absolute right-2 bottom-2 flex size-10 cursor-pointer items-center justify-center rounded-full bg-blue-500 text-white hover:bg-blue-600 disabled:bg-neutral-400 dark:disabled:bg-neutral-700"
-          aria-pressed={status() !== "idle"}
+          aria-pressed={status() !== "idle" ? "true" : "false"}
           title={
             Recognition
               ? status() === "idle"
@@ -157,18 +156,14 @@ export default function SpeechInputDemo() {
           <Show
             when={status() === "idle"}
             fallback={
-              <HiOutlineStop
-                size="1.5rem"
-                aria-hidden="true"
-                class="hidden group-aria-pressed:block"
-              />
+              <span class="hidden group-aria-pressed:block">
+                <HiOutlineStop size="1.5rem" aria-hidden="true" />
+              </span>
             }
           >
-            <HiOutlineMicrophone
-              size="1.5rem"
-              aria-hidden="true"
-              class="group-aria-pressed:hidden"
-            />
+            <span class="group-aria-pressed:hidden">
+              <HiOutlineMicrophone size="1.5rem" aria-hidden="true" />
+            </span>
           </Show>
 
           <span class="sr-only">

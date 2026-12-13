@@ -4,7 +4,7 @@
   "exclude": ["dist"],
   "compilerOptions": {
     "types": ["dom-chromium-ai", "dom-speech-recognition"],
-    "jsxImportSource": "solid-js",
+    "jsxImportSource": "@solidjs/web",
     "erasableSyntaxOnly": true,
     "plugins": [
       {
