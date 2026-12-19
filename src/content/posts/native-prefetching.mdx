@@ -1,0 +1,154 @@
+---
+title: "Native Prefetching using Speculation Rules"
+description: "Let's see how cross-document view transitions and the Speculation Rules API can replace Astro's client-side router and provide faster native page navigation."
+pubDate: 2026-12-25T08:15:00
+category: "dev-notes"
+tags: ["web-development", "view-transitions", "speculation-rules", "astro", "performance"]
+---
+
+import { BaselineStatus } from '@astro-community/astro-embed-baseline-status';
+
+Recently, Firefox finally introduced support for native cross-document view transitions.
+For me this was the last missing piece to get rid of Astro's `<ClientRouter />` component, and replace this client-side JavaScript with native browser capabilities.
+
+So let's see how navigation on this blog worked before and after the refactoring.
+
+## How the ClientRouter worked
+
+Since view-transitions were not natively supported in every browser, the Astro team built the `<ClientRouter />` component to handle navigation and transitions on the client side.
+It intercepted every navigation event, preventing the browser from performing a full page reload, and instead fetched the new content via JavaScript.
+Once the new content was fetched, the `<ClientRouter />` updated the DOM with the new content, faking view transitions with custom animations.
+
+But there were two additional features which (depending on your use case) are also nice to have:
+Every link would be prefetched in the background by default to improve perceived navigation speed.
+We'll explore how this can also be achieved using native browser capabilities later in this post.
+
+The second benefit was the ability to keep application state between pages.
+So if you e.g. have a chat open, the state of the chat including all your messages or active conversations would be preserved even when navigating to a different page.
+Currently this has no native equivalent and requires some custom script.
+Luckily, for me and this blog, this is not something I need.
+
+## Working with View Transitions
+
+The main animation I want on the page is a swipe-like transition between pages.
+The header and footer should stay fixed in place while the main content area transitions.
+Fortunately all browsers now support this:
+
+<BaselineStatus id="cross-document-view-transitions" />
+
+The only thing we need to add is a `view-transition-name` to the elements we want to animate and specify some animation rules in CSS.
+
+```css
+main {
+  view-transition-name: main-content;
+}
+
+::view-transition-old(main-content) {
+  animation-duration: 220ms;
+  animation-name: slide-out;
+}
+
+::view-transition-new(main-content) {
+  animation-duration: 220ms;
+  animation-delay: 30ms;
+  animation-name: slide-in;
+}
+
+/**
+ * @keyframes for slide-in and slide-out animations
+ */
+```
+
+That's all we need to get a nice swipe-like transition between pages without any additional JavaScript.
+
+If someone uses a browser that is not up to date and does not support native view transitions, the page will simply fall back to the default full page reload behavior without any animations.
+This kind of progressive enhancement ensures that users on older browsers still have a functional experience, even if they don't get the fancy animations.
+It's always a trade-off between providing the best / same experience for users while maintaining compatibility with older browsers.
+As my target audience is web-savvy and likely to use modern browsers, I am comfortable with this trade-off.
+
+If you want to see the full implementation details of the migration of this blog you can check out [this commit on GitHub](https://github.com/pawcoding/astro-blog/commit/9d490e9beddce8572d9cfb4d2caa4978675c1544).
+
+But now we have a slight performance regression since the `<ClientRouter />` also prefetched the links we're about to click.
+This is where the second feature comes into play:
+
+## Working with Speculation Rules
+
+Even if you don't want to use fancy animations for page transitions, this one is absolutely worth the (non-existing) effort.
+Especially for marketing sites or blogs that are built as server-rendered multi-page applications.
+
+`Speculation Rules` allow you to control how and when the browser prefetches (or even pre-renders) links on your page.
+Let's check out the example of this blog:
+
+```html
+<script type="speculationrules">
+  {
+    "prefetch": [
+      {
+        "where": { "href_matches": "/*" },
+        "eagerness": "moderate"
+      }
+    ],
+    "prerender": [
+      {
+        "where": {
+          "and": [
+            { "href_matches": "/*" },
+            { "not": { "href_matches": "/rss.xml" } }
+          ]
+        },
+        "eagerness": "conservative"
+      }
+    ]
+  }
+</script>
+```
+
+While it seems a bit complex at first glance, we can break it down into two main parts:
+
+The first part is the `prefetch` section.
+It tells the browser to download the content of all linked pages that match the specified pattern, in this case all links on the site[^1].
+Since this can potentially download a lot of content, we want to further control when the browser actually performs the prefetching.
+In this case the `eagerness` is set to `moderate`, which means the browser will perform the prefetching
+
+> "if user behavior suggests that the user may navigate to this URL in the near future."
+>
+> [HTML Standard](https://html.spec.whatwg.org/multipage/speculative-loading.html#sr-eagerness-moderate)
+
+In other words, if a link is scrolled into view, the user moves their cursor in the direction of the link, or hovers over it, the browser will start the download.
+
+[^1]:
+    `Speculation Rules` are only supported for same-origin links. Links to external sites will never be prefetched or pre-rendered.
+
+The second part is the `prerender` section.
+It tells the browser to render the linked page in the background, so that when the user actually clicks on the link, the displayed page appears almost instantly.
+This nicely combines with view transitions, as the page is already rendered and the transition can occur smoothly without waiting for the network.
+It also plays hand in hand with the `prefetch` section, as the browser might have already downloaded some or all of the linked content before initiating the background rendering.
+Since this can consume even more resources than prefetching, I've set the `eagerness` to `conservative`, which means the browser will only initiate the background rendering
+
+> "only when the user is very likely to navigate to this URL at any moment."
+>
+> [HTML Standard](https://html.spec.whatwg.org/multipage/speculative-loading.html#sr-eagerness-conservative)
+
+In other words, if the link is already being clicked on (e.g. `mousedown` / `pointerdown`).
+The user could still cancel the navigation before it completes by moving their cursor away or just selecting some text, but we can be fairly confident.
+
+Similar to cross-document view transitions, speculation rules are relatively new and not yet widely supported across all browsers[^2].
+
+[^2]:
+    At the time of writing, speculation rules can already be enabled in Firefox via feature flag.
+    So the last major browser is on its way to supporting them as well.
+
+<BaselineStatus id="speculation-rules" />
+
+But we can again enable them as a progressive enhancement, so users with up-to-date browsers get the small performance boost without affecting the experience of other users.
+
+If you want to see the full implementation of how I use speculation rules for this blog check out [this commit on GitHub](https://github.com/pawcoding/astro-blog/commit/edfd0e77c5896f7624e4feeda1ae67882a46fb08).
+
+## Conclusion
+
+Cross-document view transitions make navigating between pages feel much smoother and much more like a native app experience.
+Speculation rules, on the other hand, help optimize the loading of linked content, making pages feel faster and more responsive.
+For multi-page applications that have mostly static content, like blogs or marketing sites, enabling speculation rules is a no-brainer and I'll definitely be using them in my projects from now on.
+
+Just a few years ago we needed fallbacks like the `<ClientRouter />` from frameworks such as Astro to achieve these effects, but now modern browsers just do the heavy lifting for us natively.
+What a time to be building for the web!
