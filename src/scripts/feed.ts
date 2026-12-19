@@ -1,12 +1,10 @@
 /**
  * Add keyboard listener to all feeds on the page even after transitions.
  */
-document.addEventListener("astro:page-load", () => {
-  const feeds = document.querySelectorAll('[role="feed"]');
+const feeds = document.querySelectorAll('[role="feed"]');
 
-  feeds.forEach((feed) => {
-    feed.addEventListener("keydown", (event) => updateFeedFocus(event));
-  });
+feeds.forEach((feed) => {
+  feed.addEventListener("keydown", (event) => updateFeedFocus(event));
 });
 
 /**

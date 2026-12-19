@@ -73,11 +73,6 @@ import { Icon } from "astro-icon/components";
   setTheme(document);
   setFont(document);
 
-  document.addEventListener("astro:before-swap", (event) => {
-    setTheme(event.newDocument);
-    setFont(event.newDocument);
-  });
-
   document.getElementById("themeToggle")?.addEventListener("click", () => {
     const newTheme = getTheme() === "light" ? "dark" : "light";
     setTheme(document, newTheme);
