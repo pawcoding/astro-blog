@@ -1,6 +1,7 @@
 ---
 import type { HTMLAttributes } from "astro/types";
 import type { CollectionEntry } from "astro:content";
+import { getBaseUrl } from "../utils/get-base-url";
 import MetaInfo from "./MetaInfo.astro";
 import Tag from "./Tag.astro";
 
@@ -25,7 +26,7 @@ const url = `/posts/${id}`;
   aria-describedby={`${id}-description`}
   itemscope
   itemtype="https://schema.org/BlogPosting"
-  itemid=`${Astro.site?.origin}${url}`
+  itemid=`${getBaseUrl(Astro)}${url}`
   {...attrs}
 >
   <span
@@ -57,7 +58,7 @@ const url = `/posts/${id}`;
       ) : (
         <meta
           itemprop="image"
-          content=`${Astro.site?.origin}${url}/og-image.png`
+          content=`${getBaseUrl(Astro)}${url}/og-image.webp`
         />
       )}
     </section>

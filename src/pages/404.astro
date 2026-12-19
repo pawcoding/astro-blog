@@ -1,5 +1,7 @@
 ---
-const url = Astro.site?.origin;
+import { getBaseUrl } from "../utils/get-base-url";
+
+const url = getBaseUrl(Astro);
 ---
 
 <head>

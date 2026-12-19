@@ -5,6 +5,7 @@ import Footer from "../components/Footer.astro";
 import Header from "../components/Header.astro";
 import "../styles/global.css";
 import "../styles/view-transition.css";
+import { getBaseUrl } from "../utils/get-base-url";
 import { isBlacklisted } from "../utils/sitemap-blacklist";
 
 interface Props {
@@ -52,7 +53,11 @@ const noIndex = isBlacklisted(Astro.url.href);
         basic: {
           title: title,
           type: post ? "article" : "website",
-          image: image || (slug ? `${slug}/og-image.png` : "/og-image.png"),
+          image:
+            image ||
+            (slug
+              ? `${getBaseUrl(Astro)}${slug}/og-image.webp`
+              : `${getBaseUrl(Astro)}/og-image.webp`),
         },
         optional: {
           siteName: "pawcode Development Blog",
@@ -71,20 +76,22 @@ const noIndex = isBlacklisted(Astro.url.href);
         site: "@pawcode",
         creator: "@pawcode",
         title: title,
-        image: slug ? `${slug}/og-image.png` : "/og-image.png",
+        image: slug
+          ? `${getBaseUrl(Astro)}${slug}/og-image.webp`
+          : `${getBaseUrl(Astro)}/og-image.webp`,
         description: description,
       }}
       extend={{
         link: [
           {
             rel: "sitemap",
-            href: "/sitemap-index.xml",
+            href: `${getBaseUrl(Astro)}/sitemap-index.xml`,
           },
           {
             rel: "alternate",
             type: "application/rss+xml",
             title: "Blog | pawcode Development",
-            href: `${Astro.site}rss.xml`,
+            href: `${getBaseUrl(Astro)}/rss.xml`,
           },
         ],
         meta: [
@@ -114,20 +121,24 @@ const noIndex = isBlacklisted(Astro.url.href);
     <!-- Speculation Rules: prefetch on hover, prerender on click intent -->
     <script type="speculationrules">
       {
-        "prefetch": [{
-          "where": { "href_matches": "/*" },
-          "eagerness": "moderate"
-        }],
-        "prerender": [{
-          "where": {
-            "and": [
-              { "href_matches": "/*" },
-              { "not": { "href_matches": "/rss.xml" } },
-              { "not": { "selector_matches": "[rel~=nofollow]" } }
-            ]
-          },
-          "eagerness": "conservative"
-        }]
+        "prefetch": [
+          {
+            "where": { "href_matches": "/*" },
+            "eagerness": "moderate"
+          }
+        ],
+        "prerender": [
+          {
+            "where": {
+              "and": [
+                { "href_matches": "/*" },
+                { "not": { "href_matches": "/rss.xml" } },
+                { "not": { "selector_matches": "[rel~=nofollow]" } }
+              ]
+            },
+            "eagerness": "conservative"
+          }
+        ]
       }
     </script>
   </head>

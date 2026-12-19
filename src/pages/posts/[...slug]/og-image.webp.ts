@@ -19,15 +19,15 @@ export const GET: APIRoute = async function get({
   props,
   url,
 }): Promise<Response> {
-  const png = await generateOgImage(
+  const webp = await generateOgImage(
     url,
     props.post.data.title,
     props.post.data.author,
   );
 
-  return new Response(Buffer.from(png), {
+  return new Response(Buffer.from(webp), {
     headers: {
-      "Content-Type": "image/png",
+      "Content-Type": "image/webp",
     },
   });
 };

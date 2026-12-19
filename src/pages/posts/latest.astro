@@ -1,5 +1,6 @@
 ---
 import { getCollection } from "astro:content";
+import { getBaseUrl } from "../../utils/get-base-url";
 
 let latestArticle: { data: any; id: string } | undefined;
 try {
@@ -13,7 +14,7 @@ try {
 } catch (e) {
   console.error("No posts found");
 }
-const url = `${Astro.site?.origin}/${latestArticle?.id ? `posts/${latestArticle.id}` : ""}`;
+const url = `${getBaseUrl(Astro)}/${latestArticle?.id ? `posts/${latestArticle.id}` : ""}`;
 ---
 
 <head>

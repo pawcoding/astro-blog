@@ -1,6 +1,6 @@
+import { Transformer } from "@napi-rs/image";
 import { experimental_getFontFileURL, fontData } from "astro:assets";
 import satori from "satori";
-import sharp from "sharp";
 
 export async function generateOgImage(
   requestUrl: URL,
@@ -36,13 +36,11 @@ export async function generateOgImage(
       props: {
         children: [
           {
-            type: "div",
+            type: "img",
             props: {
-              style: {
-                backgroundImage: `url('data:image/png;base64,${Buffer.from(logo).toString("base64")}')`,
-                width: 743,
-                height: 171,
-              },
+              src: logo,
+              width: 743,
+              height: 171,
             },
           },
           {
@@ -90,5 +88,5 @@ export async function generateOgImage(
     },
   );
 
-  return await sharp(Buffer.from(svg)).png().toBuffer();
+  return await Transformer.fromSvg(svg, "#ffffff").webp();
 }

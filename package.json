@@ -17,6 +17,7 @@
   "dependencies": {
     "@astro-community/astro-embed-baseline-status": "^0.2.2",
     "@astrojs/check": "^0.9.12",
+    "@astrojs/image-napi": "^0.1.0",
     "@astrojs/markdown-satteri": "^0.5.0",
     "@astrojs/mdx": "^8.2.0",
     "@astrojs/rss": "^4.0.20",
@@ -25,6 +26,7 @@
     "@astrojs/ts-plugin": "^1.11.1",
     "@iconify-json/heroicons": "^1.2.3",
     "@iconify-json/simple-icons": "^1.2.106",
+    "@napi-rs/image": "^1.16.1",
     "@solidjs/web": "^2.0.5",
     "@tailwindcss/typography": "^0.5.20",
     "@tailwindcss/vite": "^4.3.5",
@@ -38,7 +40,6 @@
     "reading-time": "^1.5.0",
     "satori": "^0.64.3",
     "satteri": "^0.11.7",
-    "sharp": "^0.35.6",
     "solid-icons": "^2.0.0",
     "solid-js": "^2.0.5",
     "tailwindcss": "^4.3.5",

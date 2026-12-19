@@ -10,6 +10,7 @@ import TableOfContents from "../components/TableOfContents.astro";
 import Tag from "../components/Tag.astro";
 import "../styles/post.css";
 import { formatDate, formatDateMachine } from "../utils/format-date";
+import { getBaseUrl } from "../utils/get-base-url";
 import BaseLayout from "./BaseLayout.astro";
 
 interface Props {
@@ -51,17 +52,17 @@ const pixelUrl = `https://analytics.apps.pawcode.de/matomo.php?idsite=9&rec=1&se
     class="post-container @container mx-auto max-w-screen-md p-4 md:max-w-screen-sm lg:max-w-screen-md xl:max-w-3xl"
     itemscope
     itemtype="https://schema.org/BlogPosting"
-    itemid=`${Astro.site?.origin}/posts/${slug}`
+    itemid=`${getBaseUrl(Astro)}/posts/${slug}`
   >
     <meta itemprop="wordCount" content={words.toString()} />
     <meta itemprop="description" content={frontmatter.description} />
     <meta
       itemprop="image"
       content={
-        frontmatter.image ?? `${Astro.site?.origin}/posts/${slug}/og-image.png`
+        frontmatter.image ?? `${getBaseUrl(Astro)}/posts/${slug}/og-image.webp`
       }
     />
-    <meta itemprop="url" content=`${Astro.site?.origin}/posts/${slug}` />
+    <meta itemprop="url" content=`${getBaseUrl(Astro)}/posts/${slug}` />
 
     <section class="border-b border-b-neutral-200 pb-2 dark:border-b-neutral-800">
       <div class="flex items-center gap-2 pb-4 text-neutral-900 @3xl:text-4xl dark:text-neutral-200">

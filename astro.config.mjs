@@ -1,3 +1,4 @@
+import { napiImageService } from "@astrojs/image-napi";
 import { satteri, satteriHeadingIdsPlugin } from "@astrojs/markdown-satteri";
 import mdx from "@astrojs/mdx";
 import sitemap from "@astrojs/sitemap";
@@ -18,7 +19,10 @@ const env = loadEnv(process.env.NODE_ENV ?? "", process.cwd(), "");
 
 // https://astro.build/config
 export default defineConfig({
-  site: "https://blog.pawcode.de",
+  site:
+    process.env.VERCEL_ENV === "preview"
+      ? "https://dev.blog.pawcode.de"
+      : "https://blog.pawcode.de",
   fonts: [
     {
       provider: fontProviders.fontsource(),
@@ -66,6 +70,9 @@ export default defineConfig({
         dark: "github-dark-dimmed",
       },
     },
+  },
+  image: {
+    service: napiImageService(),
   },
   trailingSlash: "never",
   env: {
