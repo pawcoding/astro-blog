@@ -44,6 +44,15 @@
         @apply no-underline;
       }
     }
+
+    blockquote {
+      @apply not-italic!;
+
+      p:first-of-type::before,
+      p:last-of-type::after {
+        content: unset !important;
+      }
+    }
   }
 
   html[data-theme="dark"] .prose a {
