@@ -4,14 +4,6 @@
   .prose {
     @apply text-pretty;
 
-    [id]::before {
-      content: "";
-      display: block;
-      height: 75px;
-      margin-top: -75px;
-      visibility: hidden;
-    }
-
     img,
     iframe {
       @apply rounded-md border-neutral-200 shadow-sm contrast-more:border-2 contrast-more:border-black dark:border-neutral-800 dark:shadow-none contrast-more:dark:border-white;

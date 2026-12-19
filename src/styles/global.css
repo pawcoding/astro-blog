@@ -43,6 +43,7 @@
 
   html {
     @apply not-motion-reduce:scroll-smooth;
+    scroll-padding-top: 75px;
 
     &[data-theme="dark"] {
       color-scheme: dark;
