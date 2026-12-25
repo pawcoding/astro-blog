@@ -1,3 +1,16 @@
+# [2.17.0](https://github.com/pawcoding/astro-blog/compare/v2.16.0...v2.17.0) (2026-12-25)
+
+
+### Bug Fixes
+
+* **scrolling:** replace id link hack with `scroll-padding-top` ([7b09ea5](https://github.com/pawcoding/astro-blog/commit/7b09ea534d8c688f7a02114ce8a0ca986a035c21))
+
+
+### Features
+
+* **post:** add styling for blockquotes ([1fc81c1](https://github.com/pawcoding/astro-blog/commit/1fc81c10f6883b5b76cf77500e9394396b7f95ff))
+* **images:** migrate to `@napi-rs/image` for image optimization ([b55db66](https://github.com/pawcoding/astro-blog/commit/b55db66050794708722919929ab2d53b97dfbe36))
+
 # [2.16.0](https://github.com/pawcoding/astro-blog/compare/v2.15.1...v2.16.0) (2026-12-13)
 
 
